@@ -1,0 +1,75 @@
+﻿<Window x:Class="WpfApp2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        xmlns:conv="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="Библиотека игр" Height="450" Width="800">
+    
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="250"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="Список игр" Margin="5">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Изменить статус" Command="{Binding ChangeStatusCommand}" Margin="5" Width="120"/>
+                    <Button Content="Удалить" Command="{Binding DeleteCommand}" Margin="5" Width="80"/>
+                </StackPanel>
+                <ListBox ItemsSource="{Binding GamesView}" SelectedItem="{Binding SelectedGame}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="3" Margin="2" Width="380">
+                                <Grid Height="35">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{Binding Name}"
+                       VerticalAlignment="Center"
+               HorizontalAlignment="Left"
+               Margin="10,0,0,0"
+               FontSize="14"
+               FontWeight="SemiBold"/>
+
+                                    <Border Grid.Column="1"
+                    
+            CornerRadius="2"
+            Margin="5"
+            BorderBrush="Gray"
+            BorderThickness="0.5"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </GroupBox>
+
+        <StackPanel Grid.Column="1" Margin="5">
+            <GroupBox Header="Фильтрация">
+                <StackPanel>
+                    <RadioButton Content="Все" IsChecked="True" Checked="Filter_Checked" Name="AllFilter"/>
+                    <RadioButton Content="Купленные" Checked="Filter_Checked" Name="PurchasedFilter"/>
+                    <RadioButton Content="Некупленные" Checked="Filter_Checked" Name="NotPurchasedFilter"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Добавить новую игру" Margin="0,10">
+                <StackPanel>
+                    <TextBlock Text="Название игры:"/>
+                    <TextBox Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}"/>
+                    <CheckBox Content="Куплена" IsChecked="{Binding NewStatus}" Margin="0,5"/>
+                    <Button Content="Добавить" Command="{Binding AddCommand}"/>
+                </StackPanel>
+            </GroupBox>
+
+            <Button Content="Сохранить в файл" Command="{Binding SaveCommand}" Height="40"/>
+        </StackPanel>
+    </Grid>
+</Window>
